@@ -1,134 +1,86 @@
-# NagarPulse
+NagarPulse
+Citizen-verified civic grievance redressal · INCURSION 2027 · Glass Wall GW-3 · Team Unsupervised Chaos
 
-**INCURSION 2027 · Glass Wall · GW-3 · Team Unsupervised Chaos**
+A resident reports a broken streetlight at L-17. The crew replaces the lamp at L-18. The work order says the job is done, but the school crossing is still dark.
 
-A resident reports a broken streetlight at pole L-17. The crew replaces the lamp at L-18 and files a work order. Who catches the mistake?
+NagarPulse catches the mismatch and blocks confirmation. The resident can send the crew back under the same complaint number. Only the resident can confirm the repair. The public record keeps the missed deadline and the rejected attempt, even after the light is fixed.
 
-NagarPulse compares the two site IDs, blocks confirmation of a mismatch and lets the resident return the case for another visit. The original delay and rejected work order remain visible in the appropriate histories. A public dashboard shows the hand-offs without the complaint text or evidence.
+Quick start · Try the case · Test results · [Deployment](DEPLOY.md) · [Roadmap](ROADMAP.md)
 
-![Public department performance and case log](docs/public-pulse.png)
+The demo starts with 32 fictional complaints. Street lighting missed 5 of its 8 deadlines. Select the department to inspect those cases or export the public records as CSV.
+Quick start
+Use Python 3.11–3.13. We tested the prototype on Python 3.12. The first install needs internet access. After setup, the app runs locally without API keys.
 
-## Deploy a synthetic demo
-
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy)
-
-The included [Render Blueprint](render.yaml) runs one Python web service on the free plan. Read [DEPLOY.md](DEPLOY.md) for setup, verification and data limits. Public mode disables photo uploads. The full complaint, hand-off, evidence, rejection and confirmation flow works with text work orders.
-
-## Run the prototype locally
-
-Use **Python 3.11–3.13**. The project was tested with Python 3.12. The first installation needs internet access. The app runs locally after that. Local use requires no cloud services, API keys or Node.js build step.
-
-**Windows** — Extract the whole ZIP and double-click **Start-NagarPulse.cmd**. It creates a local virtual environment, installs the dependencies and opens the default browser. Keep the terminal open during the demo. Press Ctrl+C to stop.
-
-**Manual setup** — From the folder containing this README, use the following commands.
+Windows — Extract the project and double-click [Start-NagarPulse.cmd](Start-NagarPulse.cmd). Keep the terminal open while you use the app.
+<details>
+<summary>Terminal setup for Windows, macOS and Linux</summary>
+Run the commands from the folder containing <code>start.py</code>.
 
 Windows Command Prompt
-
-```cmd
 python -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe start.py
-```
-
+.venv\Scripts\activate.bat
+python -m pip install -r requirements.txt
+python start.py
 macOS or Linux
-
-```sh
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
 python start.py
-```
+The launcher opens your browser. If it stays closed, use the address printed in the terminal, usually http://127.0.0.1:8000. Append /docs to explore the local API. Press Ctrl+C to stop the server.
+</details>
+Use fictional details only. Switch between Citizen desk and Officer desk in the same browser profile. One person can try both roles without signing in.
+Try the case
+1. File the complaint. In English or Hindi, choose Streetlight, Ward 3 and site L-17. Enter “The light at the school crossing is out.” Submit to start the 24-hour clock.
+2. Trigger escalation. In Officer desk, assign the electrical crew. The original deadline stays in place. Select Move past deadline to advance this case’s clock and open the supervisor notice.
+3. Catch the mistake. Select Sample · wrong site → Request verification. In Citizen desk, compare the two site IDs. Confirmation is disabled. Choose Reject & reopen, enter “L-18 was fixed. L-17 is still dark.” and reopen the case.
+4. Verify the second visit. In Officer desk, assign the crew again and send Sample · correct site for verification. Switch to Citizen desk, confirm the simulated repair and expand Earlier requests to see both work orders.
+5. Check the public record. Open the case in Public pulse. The timeline shows the escalation, rejection and final decision. It omits the location, complaint text, photos and rejection reason.
+On a fresh database, the walkthrough adds one complaint, two verification requests and one confirmed repair. The street lighting team now has 6 missed deadlines across 9 cases.
 
-If the browser does not open, use the loopback address printed in the terminal, normally [127.0.0.1 on port 8000](http://127.0.0.1:8000/). If the port is occupied, the launcher selects a free one. Open the same address with `/docs` for the interactive API.
-
-**Use fictional information only.** Citizen and officer views simulate two users in the same browser. They share a private demo workspace cookie. The prototype has no real account authentication or independently enforced staff roles. Keep the local profile on localhost. Use the restricted hosted profile for a short synthetic demo.
-
-## Try the wrong-streetlight case
-
-1. Select **File a complaint**, choose Streetlight and Ward 3 and enter **L-17**. Describe a light outage at the school crossing. The intake form also works in Hindi.
-2. Submit and open **Officer desk**. Assign the electrical crew. The 24-hour clock continues across the hand-off.
-3. Select **Move past deadline**. This advances only the selected demo clock. Inspect the generated **Escalation notice**.
-4. Try **Request verification** with empty fields. Then choose **Sample · wrong site** and request verification again.
-5. In **Citizen desk**, compare L-17 with L-18. Choose **Reject & reopen** and type a reason. Inspect the reopened case in **Public pulse**.
-6. Return to **Officer desk**. Assign the crew again, choose **Sample · correct site** and request verification.
-7. In **Citizen desk**, confirm the repair after the fictional on-site check. Expand **Earlier requests** and compare both orders. Open the public record.
-8. Select **Street lighting** on the dashboard. Filter missed deadlines or export the safe case fields to CSV. Open **Test results** for measured checks.
-
-See [DEMO_SCRIPT.md](DEMO_SCRIPT.md) for a timed walkthrough and [DEMO.srt](DEMO.srt) for the video transcript.
-
-## Engineering
-
-| Component | Implementation |
-|---|---|
-| UI | Responsive HTML, CSS and JavaScript with bundled fonts and icons |
-| API | FastAPI, with Pydantic input models |
-| Storage | SQLite with a write transaction and revision check for each case transition |
-| Monitoring | An in-process task scans every ten seconds. Reads and writes also check deadlines. |
-| Evidence | Structured work order, site ID and repair note. An optional JPEG or PNG is checked and re-encoded with Pillow. |
-| Public data | An explicit field list built from case state and generated events, with an aggregate department scorecard |
-| Verification | The officer proposes a repair. Only the simulated citizen decision can mark the case verified. |
-
+[Timed demo walkthrough](DEMO_SCRIPT.md) · [Video transcript](DEMO.srt)
+How closure works
 ```mermaid
 flowchart TD
-    A[Resident files a complaint] --> B[Assign service and start clock]
-    B --> C[Officer assigns crew]
-    C --> D{Deadline reached?}
-    D -->|Yes| E[Supervisor and notice]
-    D -->|No| F[Work order]
-    E --> F
-    F --> G{Valid evidence?}
-    G -->|No| F
-    G -->|Yes| H[Citizen reviews]
-    H -->|Reject| I[Retain history and reopen]
-    I --> C
-    H -->|Confirm matching site| J[Verified]
+    A["Officer submits work order"] --> B{"Required evidence valid?"}
+    B -->|No| C["Return to officer"]
+    C --> A
+    B -->|Yes| D{"Site IDs match?"}
+    D -->|No| E["Block confirmation and show mismatch"]
+    E -->|Resident rejects| F["Reopen the same case"]
+    D -->|Yes| G{"Resident decision"}
+    G -->|Reject| F
+    F -->|New visit| A
+    G -->|Confirm| H["Verified"]
 ```
-
-The service clock covers the time to submit a repair for review. It stops while the citizen reviews. A rejection starts another service window on the original case. Prior breaches stay in the history. SLA values are illustrative, with 12 hours for waste, 18 for water, 24 for streetlights and 72 for roads. A per-case simulation offset lets the demo exercise real breach rules without changing any other case's deadline.
-
-The first launch seeds 32 fixed synthetic history snapshots across four departments. New cases use the running clock. The public dashboard refreshes on entry and periodically while visible. Each missed case counts once even if more than one service cycle breaches. The verified rate divides confirmed requests by **all** requests, including rejected and pending attempts. The chronic-delay rule requires at least five cases, three distinct cases with a breach and a miss rate of at least 40%. These thresholds are demonstration settings. All scores describe the synthetic dataset.
-
-Repeated reports in the same workspace trigger a suggestion when category, ward and site ID match an existing unresolved case. The resident decides whether to open that case. This is an exact match rule.
-
-## Reproduce the tests
-
-Use the same environment as the app. On Windows, run `.venv\Scripts\activate.bat` in Command Prompt first.
-
-```sh
+A matching site ID still leaves the resident free to reject poor work. If the resident has not responded, the case stays Awaiting review.
+How to read the dashboard
+- Missed SLA counts each late complaint once. A rejection starts a new service window on the same case. Demo deadlines are 12 hours for waste, 18 for water, 24 for streetlights and 72 for roads.
+- Citizen verified divides confirmed repairs by all verification requests, including rejected and pending attempts. The L-17 example contributes one confirmation out of two requests.
+- Chronic delay requires at least five cases, three distinct late cases and a miss rate of 40% or more. The [scoring rules](app/workflow.py) use illustrative thresholds.
+Engineering
+Component	Implementation
+[Browser interface](app/static/app.js)	HTML, CSS and JavaScript. The intake form flags an existing unresolved case when ward, category and site ID match in the same workspace.
+[API and persistence](app/main.py)	FastAPI, Pydantic, Uvicorn and SQLite. A revision check prevents a stale browser tab from overwriting a newer decision. An asyncio task scans for overdue cases every ten seconds.
+[Evidence and public records](app/workflow.py)	The service checks the work order, location code and repair note. Pillow validates optional local photos. The public API returns only explicitly selected fields.
+Test results
+19 regression tests passed, including four checks for the hosted configuration. A separate evaluation exercises 68 synthetic scenarios.
+Evaluation	Passed	Coverage
+Automatic escalation	20/20	Four services, five timings around each deadline and repeated scans
+Closure evidence	32/32	Missing fields, invalid images, valid orders and wrong-site confirmation
+Privacy and isolation	16/16	Public fields, private text and cross-browser reads and updates
+To reproduce the results, activate the project environment and run the following commands.
 python -m pip install -r requirements-dev.txt
 python -m unittest discover -s tests -v
 python evaluate.py
-```
+The checks use temporary databases. The Test results panel reads the [saved evaluation](app/static/evaluation.json). These results measure software behaviour. A physical repair still needs an on-site check.
+Deployment and limits
 
-The regression suite and the evaluation use temporary databases. The evaluation writes [the aggregate report](app/static/evaluation.json) used by **Test results**. The report is a saved run, separate from live case statistics.
+The [deployment guide](DEPLOY.md) explains the [Render configuration](render.yaml) and the /healthz check. The hosted demo accepts text work orders only. Its temporary database can reset when the service sleeps, restarts or redeploys. Local runs store cases in nagarpulse-v2.db.
 
-| Check | Passing scenarios | What the result means |
-|---|---:|---|
-| Deadline escalation | 20 / 20 | Four services tested one hour and one second before, exactly at, and one second and one hour after the deadline. A repeated scan checks duplicate prevention. |
-| Closure evidence | 32 / 32 | Eight scenarios per service, including invalid images, valid submissions and wrong-site confirmation. |
-| Privacy and isolation | 16 / 16 | Field allowlists, private content checks, cross-workspace reads and cross-workspace updates. |
-
-The suite also has 19 regression tests, including four hosted-mode tests. These are controlled software checks. They do not measure citywide repair quality, production security or the authenticity of field evidence.
-
-## Limits and data handling
-
-- A valid work order is a claim by an officer. The software cannot prove a physical repair, authenticate a photo or contact an actual government service.
-- Demo notices are printable in-app records. No email or SMS is sent. A stopped server cannot send alerts. Overdue live cases are checked on restart.
-- The citizen and officer desks switch roles for a single demonstrator. A different browser gets a different workspace. People using the same profile can access that workspace. The cookie expires after 30 days locally or one day in hosted mode. Clearing cookies loses access to the private case list.
-- The SQLite database stores demo descriptions, images, feedback and workspace identifiers locally. Keep it out of source control. The public log excludes those fields. A site code or note may still contain personal details in a private view. Use synthetic data throughout.
-- The local database is `nagarpulse-v2.db`. Stop the server and rename that file to keep a backup before a fresh demonstration. You can also set `NAGARPULSE_DB` to a new file path. The original starter schema is untouched.
-- Local file uploads are limited to 2 MB and 12 megapixels. A work order follows the pattern WO-1234 and a site ID resembles L-17. Site IDs and orders in the video are fictional.
-- The prototype uses a small browser client and SQLite for local judging. A future move to PostgreSQL or React should follow evidence of a need. See [ROADMAP.md](ROADMAP.md).
-
-## Troubleshooting
-
-- If Windows cannot find Python, install Python with the launcher or add it to PATH. Then reopen Command Prompt.
-- If the environment was moved or its interpreter changed, rename the local `.venv` folder and run the launcher again.
-- If a second tab changed a case, refresh and review its new state before acting. Use the same browser profile and server address for both desks.
-- The dashboard's sample history is read-only. File a new complaint to enable the officer actions.
-
-## Source guide and credits
-
-`app/main.py` handles requests, persistence, isolation and scheduling. `app/workflow.py` holds domain rules and redaction. `app/static/` contains the browser app and evaluation report. The tests and evaluation script sit outside the runtime.
-
-Inter, Manrope and Noto Sans Devanagari are bundled under their accompanying font licenses. Lucide icons carry their own license under `app/static/assets/icons/`. No external requests are needed for these assets.
+The app generates escalation notices inside the workspace. It sends no email or SMS. A real deployment would need authenticated roles, durable storage and an independent process for disputed repairs.
+<details>
+<summary>Local troubleshooting and asset credits</summary>- To start over, stop the server and rename the local database as a backup. The next launch creates a fresh dataset.
+- The 32 sample cases are read-only. File a new complaint to try the officer actions. Use the same browser profile for both desks.
+- If a tab shows an outdated case, refresh it before submitting another action.
+- The bundled assets include Inter, Manrope, Noto Sans Devanagari and Lucide icons.
+</details>
