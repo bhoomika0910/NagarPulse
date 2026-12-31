@@ -1,0 +1,20 @@
+[
+  {
+    "label": "Automatic escalation",
+    "detail": "Four services, five timings each. Two consecutive scans must issue at most one notice per breach.",
+    "passed": 20,
+    "total": 20
+  },
+  {
+    "label": "Closure evidence",
+    "detail": "Missing fields, short notes, invalid images, valid work orders and a wrong-site confirmation attempt.",
+    "passed": 32,
+    "total": 32
+  },
+  {
+    "label": "Privacy and isolation",
+    "detail": "Public field lists, private text, cross-browser reads and cross-browser changes across four services.",
+    "passed": 16,
+    "total": 16
+  }
+]

@@ -1,0 +1,139 @@
+1
+00:00:00,000 --> 00:00:04,350
+The crew fixed L-18. Who checked L-17?
+
+2
+00:00:04,350 --> 00:00:09,000
+This is NagarPulse. Let’s follow one streetlight complaint from filing to repair.
+
+3
+00:00:09,000 --> 00:00:15,450
+Residents can file a complaint in English or Hindi.
+
+4
+00:00:15,450 --> 00:00:22,700
+In Ward 3, the light at the school crossing has gone out. Its pole number is L-17.
+
+5
+00:00:22,700 --> 00:00:27,700
+The category determines which department gets the case and how long it has to respond.
+
+6
+00:00:27,700 --> 00:00:33,000
+Case NP-1033 is open. The street lighting team has 24 hours.
+
+7
+00:00:33,000 --> 00:00:38,700
+An officer sends the report to the electrical crew.
+
+8
+00:00:38,700 --> 00:00:44,000
+The hand-off appears in the history. The original countdown keeps running.
+
+9
+00:00:44,000 --> 00:00:49,000
+For this demo, we move just this case’s clock one minute past its deadline.
+
+10
+00:00:49,000 --> 00:00:54,000
+The SLA monitor assigns a supervisor and generates an escalation notice.
+
+11
+00:00:54,000 --> 00:00:59,500
+The notice records who had the case, when it was due and when the supervisor took over.
+
+12
+00:00:59,500 --> 00:01:05,000
+Can an officer close a case with no evidence? The empty request is blocked.
+
+13
+00:01:05,000 --> 00:01:10,150
+Here’s a work order. The crew replaced a lamp and tested it after dark.
+
+14
+00:01:10,150 --> 00:01:15,400
+The officer can request verification. The citizen decides whether the repair is complete.
+
+15
+00:01:15,400 --> 00:01:21,800
+Look closely. The report says L-17, but the crew serviced L-18. Confirmation is blocked.
+
+16
+00:01:21,800 --> 00:01:30,000
+The citizen explains what went wrong and returns the case for another visit.
+
+17
+00:01:30,000 --> 00:01:35,250
+The same case reopens. The first missed deadline stays on the record.
+
+18
+00:01:35,250 --> 00:01:40,400
+The public log already shows “Reopened”. The citizen’s reason stays private.
+
+19
+00:01:40,400 --> 00:01:45,300
+Anyone can see when the hand-off and rejection happened.
+
+20
+00:01:45,300 --> 00:01:52,700
+Back at the officer desk, the crew can read the feedback and revisit the right pole.
+
+21
+00:01:52,700 --> 00:01:59,400
+The second work order names L-17. Both the reported and serviced sites now match.
+
+22
+00:01:59,400 --> 00:02:04,100
+A matching ID alone can’t tell us whether the light works.
+
+23
+00:02:04,100 --> 00:02:10,600
+The citizen checks the light at the crossing before confirming the repair.
+
+24
+00:02:10,600 --> 00:02:14,600
+This last step requires an explicit decision from the citizen.
+
+25
+00:02:14,600 --> 00:02:18,000
+The case is now verified.
+
+26
+00:02:18,000 --> 00:02:25,000
+The rejected work order is still here, alongside the corrected one.
+
+27
+00:02:25,000 --> 00:02:30,500
+The dashboard counts both attempts, including the rejected request.
+
+28
+00:02:30,500 --> 00:02:37,700
+The public record shows how the case was handled. It leaves out the site, notes and photos.
+
+29
+00:02:37,700 --> 00:02:44,000
+Street lighting is flagged for repeated delays. Six of nine cases missed a deadline.
+
+30
+00:02:44,000 --> 00:02:49,000
+A department is flagged after at least five cases, three breaches and a 40% miss rate.
+
+31
+00:02:49,000 --> 00:02:54,000
+Reviewers can filter and export the affected cases without the private evidence.
+
+32
+00:02:54,000 --> 00:02:59,300
+We checked four services at five points around their deadlines. All 20 scenarios passed.
+
+33
+00:02:59,300 --> 00:03:04,100
+The API also passed 32 evidence checks and 16 privacy and isolation checks.
+
+34
+00:03:04,100 --> 00:03:08,000
+These checks use synthetic data. You can rerun them with the project code.
+
+35
+00:03:08,000 --> 00:03:12,000
+L-17 is back on. The citizen confirms. Both work orders stay on the record.
